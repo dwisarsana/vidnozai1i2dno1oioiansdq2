@@ -36,7 +36,9 @@ class PrimaryButton extends StatelessWidget {
           ),
           elevation: 0,
           shadowColor: AppColors.primary.withOpacity(0.4),
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(
+            horizontal: text.isEmpty ? 12 : 24,
+          ),
         ),
         child: isLoading
             ? const SizedBox(
@@ -55,9 +57,13 @@ class PrimaryButton extends StatelessWidget {
                     Icon(icon, size: 20),
                     const SizedBox(width: 8),
                   ],
-                  Text(
-                    text,
-                    style: AppTextStyles.button,
+                  Flexible(
+                    child: Text(
+                      text,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: AppTextStyles.button,
+                    ),
                   ),
                 ],
               ),

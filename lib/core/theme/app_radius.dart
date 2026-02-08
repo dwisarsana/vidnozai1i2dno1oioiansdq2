@@ -16,10 +16,13 @@ class AppRadius {
   static const Radius rxl = Radius.circular(xl);
   static const Radius rxxl = Radius.circular(xxl);
 
+  static const Radius rpill = Radius.circular(pill);
+
   static const BorderRadius bxs = BorderRadius.all(rxs);
   static const BorderRadius bsm = BorderRadius.all(rsm);
   static const BorderRadius bmd = BorderRadius.all(rmd);
   static const BorderRadius blg = BorderRadius.all(rlg);
   static const BorderRadius bxl = BorderRadius.all(rxl);
   static const BorderRadius bxxl = BorderRadius.all(rxxl);
+  static const BorderRadius bpill = BorderRadius.all(rpill);
 }
