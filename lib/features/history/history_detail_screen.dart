@@ -35,12 +35,15 @@ class HistoryDetailScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Full Screen Image with InteractiveViewer
+          // Full Screen Image with InteractiveViewer & Hero
           InteractiveViewer(
             minScale: 1.0,
             maxScale: 4.0,
             child: Center(
-              child: _buildImage(item.outputImagePath),
+              child: Hero(
+                tag: 'history_detail_${item.id}',
+                child: _buildImage(item.outputImagePath),
+              ),
             ),
           ),
 

@@ -12,6 +12,7 @@ class GlassSurface extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final VoidCallback? onTap;
   final bool withBorder;
+  final double blur;
 
   const GlassSurface({
     Key? key,
@@ -22,6 +23,7 @@ class GlassSurface extends StatelessWidget {
     this.padding,
     this.onTap,
     this.withBorder = true,
+    this.blur = 20.0, // Increased default blur for "Frosted Glass" effect (10-20 rule)
   }) : super(key: key);
 
   @override
@@ -33,12 +35,12 @@ class GlassSurface extends StatelessWidget {
       height: height,
       padding: padding,
       decoration: BoxDecoration(
-        color: AppColors.surfaceGlass,
+        color: AppColors.surfaceGlass, // Updated to ~70% opacity in AppColors
         borderRadius: br,
-        gradient: AppGradients.glass,
+        gradient: AppGradients.glass, // Verify this gradient is subtle
         border: withBorder ? Border.all(
-          color: Colors.white.withOpacity(0.1),
-          width: 1,
+          color: AppColors.borderHighlight, // 0.5px white opacity as defined in AppColors
+          width: 0.5, // Thin Borders rule
         ) : null,
       ),
       child: child,
@@ -48,7 +50,7 @@ class GlassSurface extends StatelessWidget {
     content = ClipRRect(
       borderRadius: br,
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
         child: content,
       ),
     );

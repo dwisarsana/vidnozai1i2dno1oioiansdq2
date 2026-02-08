@@ -11,6 +11,8 @@ class VidnozApp extends StatelessWidget {
       title: 'Vidnoz AI',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
+      darkTheme: AppTheme.darkTheme, // Ensure both are dark
+      themeMode: ThemeMode.dark, // Force Dark Mode rule
       initialRoute: '/',
       onGenerateRoute: AppRoutes.generateRoute,
     );

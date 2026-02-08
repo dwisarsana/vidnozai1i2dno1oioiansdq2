@@ -27,8 +27,15 @@ class WizardResultScreen extends StatelessWidget {
   }
 }
 
-class _ResultView extends StatelessWidget {
+class _ResultView extends StatefulWidget {
   const _ResultView({Key? key}) : super(key: key);
+
+  @override
+  State<_ResultView> createState() => _ResultViewState();
+}
+
+class _ResultViewState extends State<_ResultView> {
+  bool _isSaved = false;
 
   @override
   Widget build(BuildContext context) {
@@ -75,9 +82,19 @@ class _ResultView extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       ResultActionBar(
-                        onSave: () => ToastBridge.show(context, 'Saved to gallery!'),
+                        onSave: () {
+                          setState(() {
+                            _isSaved = true;
+                          });
+                          // Instant Save rule: Visual feedback
+                          ToastBridge.show(context, 'Saved successfully! ✓');
+                        },
                         onShare: () => ToastBridge.show(context, 'Shared!'),
-                        onFullscreen: () => ToastBridge.show(context, 'Fullscreen mode'),
+                        onFullscreen: () {
+                          // TODO: Fullscreen implementation using InteractiveViewer in a dialog/new route
+                          ToastBridge.show(context, 'Fullscreen mode');
+                        },
+                        isSaving: false,
                       ),
                       const SizedBox(height: 24),
                       Row(
@@ -87,13 +104,7 @@ class _ResultView extends StatelessWidget {
                               text: 'Re-Generate',
                               icon: Icons.refresh,
                               onPressed: () {
-                                // Pop back to Input screen to edit or just trigger generate again?
-                                // Prompt says "Re-Generate (same input via local mock)"
-                                // If I just call generate, I need to go back to Loading/Preview?
-                                // Or show loading here.
-                                // For simplicity, let's pop to Preview.
-                                // But we replaced Preview.
-                                // So pop to Input.
+                                // Re-Generate Logic: Go back to Preview/Edit
                                 Navigator.pop(context);
                               },
                             ),
@@ -102,6 +113,7 @@ class _ResultView extends StatelessWidget {
                           Expanded(
                             child: PrimaryButton(
                               text: 'Finish',
+                              icon: _isSaved ? Icons.check : null,
                               onPressed: () => _finish(context),
                             ),
                           ),

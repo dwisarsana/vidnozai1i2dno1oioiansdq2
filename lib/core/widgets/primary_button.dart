@@ -3,6 +3,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
+import '../theme/app_shadows.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String text;
@@ -22,9 +23,15 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
       width: isFullWidth ? double.infinity : null,
       height: AppSpacing.buttonHeight,
+      decoration: BoxDecoration(
+        borderRadius: AppRadius.bxl,
+        boxShadow: onPressed != null && !isLoading
+            ? [AppShadows.neonGlow] // Neon Glow rule
+            : [],
+      ),
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
@@ -32,13 +39,11 @@ class PrimaryButton extends StatelessWidget {
           disabledBackgroundColor: AppColors.primary.withOpacity(0.5),
           foregroundColor: Colors.white,
           shape: const RoundedRectangleBorder(
-            borderRadius: AppRadius.bxl, // More rounded like pill or large rect
+            borderRadius: AppRadius.bxl,
           ),
-          elevation: 0,
-          shadowColor: AppColors.primary.withOpacity(0.4),
-          padding: EdgeInsets.symmetric(
-            horizontal: text.isEmpty ? 12 : 24,
-          ),
+          elevation: 0, // Handled by Container
+          shadowColor: Colors.transparent, // Disable default shadow
+          padding: const EdgeInsets.symmetric(horizontal: 24),
         ),
         child: isLoading
             ? const SizedBox(
@@ -57,13 +62,9 @@ class PrimaryButton extends StatelessWidget {
                     Icon(icon, size: 20),
                     const SizedBox(width: 8),
                   ],
-                  Flexible(
-                    child: Text(
-                      text,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                      style: AppTextStyles.button,
-                    ),
+                  Text(
+                    text,
+                    style: AppTextStyles.button,
                   ),
                 ],
               ),

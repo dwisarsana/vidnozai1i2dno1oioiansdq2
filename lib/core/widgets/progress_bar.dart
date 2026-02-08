@@ -22,7 +22,7 @@ class ProgressBar extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: backgroundColor ?? AppColors.surface,
-        borderRadius: AppRadius.bpill,
+        borderRadius: AppRadius.pill,
       ),
       child: FractionallySizedBox(
         widthFactor: progress.clamp(0.0, 1.0),
@@ -30,7 +30,7 @@ class ProgressBar extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: color ?? AppColors.primary,
-            borderRadius: AppRadius.bpill,
+            borderRadius: AppRadius.pill,
             boxShadow: [
               BoxShadow(
                 color: (color ?? AppColors.primary).withOpacity(0.5),

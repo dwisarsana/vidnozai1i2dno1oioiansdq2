@@ -5,7 +5,7 @@ import '../theme/app_text_styles.dart';
 import 'glass_surface.dart';
 
 class SourcePickerCard extends StatelessWidget {
-  final VoidCallback onPickGallery;
+  final VoidCallback onPickGallery; // Now acting as general "Pick" callback if we unify
   final VoidCallback onPickCamera;
   final bool hasImage;
   final VoidCallback? onClear;
@@ -51,57 +51,28 @@ class SourcePickerCard extends StatelessWidget {
       );
     }
 
-    return AspectRatio(
-      aspectRatio: 1.5,
-      child: GlassSurface(
-        borderRadius: AppRadius.blg,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.add_photo_alternate_outlined,
-                size: 48, color: AppColors.textSecondary),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _buildOption(
-                  icon: Icons.image,
-                  label: 'Gallery',
-                  onTap: onPickGallery,
-                ),
-                Container(
-                  width: 1,
-                  height: 24,
-                  color: AppColors.border,
-                  margin: const EdgeInsets.symmetric(horizontal: 16),
-                ),
-                _buildOption(
-                  icon: Icons.camera_alt,
-                  label: 'Camera',
-                  onTap: onPickCamera,
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildOption({
-    required IconData icon,
-    required String label,
-    required VoidCallback onTap,
-  }) {
     return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Column(
-        children: [
-          Icon(icon, color: AppColors.primary, size: 28),
-          const SizedBox(height: 4),
-          Text(label, style: AppTextStyles.label),
-        ],
+      onTap: onPickGallery, // Trigger the sheet
+      child: AspectRatio(
+        aspectRatio: 1.5,
+        child: GlassSurface(
+          borderRadius: AppRadius.blg,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.add_a_photo, size: 32, color: AppColors.primary),
+              ),
+              const SizedBox(height: 16),
+              Text('Tap to Select Image', style: AppTextStyles.label),
+            ],
+          ),
+        ),
       ),
     );
   }

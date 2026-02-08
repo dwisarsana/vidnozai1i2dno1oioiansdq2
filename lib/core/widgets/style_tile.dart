@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_text_styles.dart';
+import '../theme/app_shadows.dart';
 
 class StyleTile extends StatelessWidget {
   final String label;
@@ -29,21 +30,17 @@ class StyleTile extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: AppRadius.bmd,
                 border: Border.all(
-                  color: isSelected ? AppColors.primary : Colors.transparent,
-                  width: 2,
+                  color: isSelected ? AppColors.accent : Colors.transparent, // "Blue/Cyan glowing border"
+                  width: 3, // "Thick border"
                 ),
                 boxShadow: isSelected
                     ? [
-                        BoxShadow(
-                          color: AppColors.primary.withOpacity(0.4),
-                          blurRadius: 8,
-                          spreadRadius: 0,
-                        )
+                        AppShadows.accentGlow, // Neon glow
                       ]
                     : [],
               ),
               child: ClipRRect(
-                borderRadius: AppRadius.bmd,
+                borderRadius: BorderRadius.circular(10), // inner radius slightly less
                 child: Container(
                   color: AppColors.surface, // Placeholder color
                   // In real app, use Image.network or asset
@@ -58,7 +55,7 @@ class StyleTile extends StatelessWidget {
           Text(
             label,
             style: AppTextStyles.label.copyWith(
-              color: isSelected ? AppColors.primary : AppColors.textSecondary,
+              color: isSelected ? AppColors.accent : AppColors.textSecondary,
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
             ),
             maxLines: 1,

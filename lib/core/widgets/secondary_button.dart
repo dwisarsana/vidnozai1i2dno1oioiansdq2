@@ -34,9 +34,7 @@ class SecondaryButton extends StatelessWidget {
           shape: const RoundedRectangleBorder(
             borderRadius: AppRadius.bxl,
           ),
-          padding: EdgeInsets.symmetric(
-            horizontal: text.isEmpty ? 12 : 24,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
         ),
         child: isLoading
             ? const SizedBox(
@@ -55,13 +53,9 @@ class SecondaryButton extends StatelessWidget {
                     Icon(icon, size: 20, color: AppColors.textSecondary),
                     const SizedBox(width: 8),
                   ],
-                  Flexible(
-                    child: Text(
-                      text,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                      style: AppTextStyles.button.copyWith(color: AppColors.textPrimary),
-                    ),
+                  Text(
+                    text,
+                    style: AppTextStyles.button.copyWith(color: AppColors.textPrimary),
                   ),
                 ],
               ),

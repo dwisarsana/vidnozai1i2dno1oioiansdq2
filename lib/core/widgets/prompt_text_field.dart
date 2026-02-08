@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/app_radius.dart';
-import '../theme/app_spacing.dart';
 import 'glass_surface.dart';
 
 class PromptTextField extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
+  final int minLines;
   final int maxLines;
   final ValueChanged<String>? onChanged;
 
@@ -15,7 +15,8 @@ class PromptTextField extends StatelessWidget {
     Key? key,
     required this.controller,
     this.hintText = 'Describe your image...',
-    this.maxLines = 4,
+    this.minLines = 3, // Auto-Expand rule (min 3)
+    this.maxLines = 6, // Auto-Expand rule (max 6)
     this.onChanged,
   }) : super(key: key);
 
@@ -26,6 +27,7 @@ class PromptTextField extends StatelessWidget {
       borderRadius: AppRadius.blg,
       child: TextField(
         controller: controller,
+        minLines: minLines,
         maxLines: maxLines,
         style: AppTextStyles.bodyLarge,
         onChanged: onChanged,

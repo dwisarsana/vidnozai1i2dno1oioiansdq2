@@ -50,6 +50,8 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     // Fade out
     if (mounted) {
        await _controller.reverse();
+       // Seamless Transition rule: Use pushReplacementNamed which typically uses default transitions,
+       // but routes.dart defines AppTransitions.fadeThrough for these routes.
        Navigator.of(context).pushReplacementNamed(route);
     }
   }

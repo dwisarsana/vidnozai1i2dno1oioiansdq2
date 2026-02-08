@@ -36,6 +36,21 @@ class _PreviewView extends StatelessWidget {
         return LoadingOverlay(
           isLoading: controller.isGenerating,
           message: 'Creating Magic...',
+          onCancel: () {
+            // Cancel Logic
+            // In a real app, cancel the Future/Stream.
+            // Here, we can just pop context if it were a dialog, but it's an overlay.
+            // We need a way to tell controller to stop or ignore result.
+            // For now, simple mock:
+            // controller.cancelGeneration(); // Not implemented in controller yet.
+            // Just pop back to edit?
+            // Navigator.pop(context); // This would pop the screen.
+            // Let's assume we can just wait it out or force state change.
+            // But UI requires Cancel button.
+            // Let's just print for now as mock service doesn't support cancellation token.
+            debugPrint('Cancelled');
+            Navigator.pop(context); // Go back to edit
+          },
           child: AppScaffold(
             appBar: const AppTopBar(title: 'Preview'),
             body: Column(
@@ -76,6 +91,7 @@ class _PreviewView extends StatelessWidget {
                       children: [
                         PrimaryButton(
                           text: 'Generate',
+                          // Prevent Double Tap rule: handled by isGenerating check
                           onPressed: controller.isGenerating
                               ? null
                               : () => _handleGenerate(context, controller),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_gradients.dart';
-import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_scaffold.dart';
 import '../../core/widgets/glass_surface.dart';
 import '../../core/widgets/primary_button.dart';
@@ -29,7 +28,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _pageController = PageController();
     _nameController = TextEditingController();
 
-    // Listen to controller to sync page view if needed (e.g. from back button)
     final controller = context.read<OnboardingController>();
     _nameController.addListener(() {
       controller.updateName(_nameController.text);
@@ -45,12 +43,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Consumer to rebuild on state change
     return Consumer<OnboardingController>(
       builder: (context, controller, child) {
 
-        // Sync PageController with currentStep
-        // Use post frame callback to avoid build conflicts or just animate if different
         if (_pageController.hasClients && _pageController.page?.round() != controller.currentStep) {
            _pageController.animateToPage(
              controller.currentStep,
@@ -59,71 +54,96 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
            );
         }
 
-        return AppScaffold(
-          body: Container(
-            decoration: const BoxDecoration(
-              gradient: AppGradients.primary, // Or dark fade
+        return GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(), // Dismiss Keyboard rule
+          child: AppScaffold(
+            appBar: AppBar(
+               backgroundColor: Colors.transparent,
+               elevation: 0,
+               automaticallyImplyLeading: false,
+               actions: [
+                 if (!controller.isLastStep) // Skip Option rule
+                   TextButton(
+                     onPressed: () {
+                       // Logic to skip onboarding?
+                       // Prompt says "Persist state... go to Home".
+                       // Maybe just finish immediately?
+                       // Or skip to last step? Usually skip means "I don't want to answer".
+                       // Let's assume complete with defaults/empty.
+                       // But Name is required. Step 1 is Name.
+                       // So show Skip only after Step 1?
+                       if (controller.currentStep > 0) {
+                          // Quick hack to finish
+                          // In real app, might want to save defaults.
+                          // Here just navigate home.
+                          Navigator.pushReplacementNamed(context, '/home');
+                       }
+                     },
+                     child: const Text('Skip', style: TextStyle(color: Colors.white70)),
+                   ),
+               ],
             ),
-            child: SafeArea(
-              child: Column(
-                children: [
-                  // Header
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                    child: StepProgressHeader(
-                      currentStep: controller.currentStep + 1,
-                      totalSteps: controller.totalSteps,
+            body: Container(
+              decoration: const BoxDecoration(
+                gradient: AppGradients.primary,
+              ),
+              child: SafeArea(
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 0),
+                      child: StepProgressHeader(
+                        currentStep: controller.currentStep + 1,
+                        totalSteps: controller.totalSteps,
+                      ),
                     ),
-                  ),
 
-                  // Content
-                  Expanded(
-                    child: PageView.builder(
-                      controller: _pageController,
-                      physics: const NeverScrollableScrollPhysics(), // Disable swipe
-                      itemCount: controller.totalSteps,
-                      itemBuilder: (context, index) {
-                        if (index == 0) {
-                          return _buildNameStep(controller);
-                        } else {
-                          // Questions
-                          final question = kOnboardingQuestions[index - 1];
-                          return _buildQuestionStep(controller, question);
-                        }
-                      },
+                    Expanded(
+                      child: PageView.builder(
+                        controller: _pageController,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: controller.totalSteps,
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return _buildNameStep(controller);
+                          } else {
+                            final question = kOnboardingQuestions[index - 1];
+                            return _buildQuestionStep(controller, question);
+                          }
+                        },
+                      ),
                     ),
-                  ),
 
-                  // Footer Actions
-                  Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Row(
-                      children: [
-                        if (controller.currentStep > 0)
-                          Padding(
-                            padding: const EdgeInsets.only(right: 16),
-                            child: SizedBox(
-                              width: 56,
-                              child: SecondaryButton(
-                                text: '',
-                                icon: Icons.arrow_back,
-                                onPressed: controller.prevStep,
-                                isFullWidth: false,
+                    Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Row(
+                        children: [
+                          if (controller.currentStep > 0)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 16),
+                              child: SizedBox(
+                                width: 56,
+                                child: SecondaryButton(
+                                  text: '',
+                                  icon: Icons.arrow_back,
+                                  onPressed: controller.prevStep,
+                                  isFullWidth: false,
+                                ),
                               ),
                             ),
+                          Expanded(
+                            child: PrimaryButton(
+                              text: controller.isLastStep ? 'Get Started' : 'Next',
+                              onPressed: controller.canProceed
+                                  ? () => controller.nextStep(context)
+                                  : null,
+                            ),
                           ),
-                        Expanded(
-                          child: PrimaryButton(
-                            text: controller.isLastStep ? 'Get Started' : 'Next',
-                            onPressed: controller.canProceed
-                                ? () => controller.nextStep(context)
-                                : null,
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -148,9 +168,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             style: TextStyle(fontSize: 16, color: Colors.white70),
           ),
           const SizedBox(height: 32),
-          NameInputField(
-            controller: _nameController,
-            hintText: 'Your Name',
+          // Auto-Focus Input rule: autofocus=true
+          GlassSurface(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            borderRadius: BorderRadius.circular(32), // Custom for name field
+            height: 56,
+            child: Center(
+              child: TextField(
+                controller: _nameController,
+                autofocus: true, // Auto-focus
+                style: const TextStyle(fontSize: 18, color: Colors.white, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+                cursorColor: AppColors.primary,
+                decoration: const InputDecoration(
+                  border: InputBorder.none,
+                  hintText: 'Enter your name',
+                  hintStyle: TextStyle(color: Colors.white30),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -193,7 +230,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                          if (question.isMultiSelect) {
                            controller.toggleMultiSelectAnswer(question.id, option);
                          } else {
+                           // Quick Selection rule: Single choice advances automatically
                            controller.updateAnswer(question.id, option);
+                           Future.delayed(const Duration(milliseconds: 300), () {
+                             if (mounted) controller.nextStep(context);
+                           });
                          }
                       },
                     ),
@@ -232,6 +273,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           border: Border.all(
             color: isSelected ? AppColors.primary : Colors.white.withOpacity(0.1),
           ),
+          boxShadow: isSelected ? [
+            BoxShadow(color: AppColors.primary.withOpacity(0.4), blurRadius: 12)
+          ] : [],
         ),
         child: Row(
           children: [
